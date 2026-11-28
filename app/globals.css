@@ -65,6 +65,7 @@ h2 { margin-top: .45rem; font-size: clamp(2.65rem, 5.9vw, 5rem); line-height: 1;
 .menu-heading .eyebrow { justify-content: center; }
 .menu-heading > p:last-child { margin-top: .85rem; color: var(--muted); }
 .menu-carousel { --track-inset: clamp(1.2rem, 4.5vw, 4rem); position: relative; width: min(100%, 96rem); margin-inline: auto; }
+.carousel-controls { display: contents; }
 .carousel-button {
   position: absolute;
   top: 50%;
@@ -102,6 +103,8 @@ h2 { margin-top: .45rem; font-size: clamp(2.65rem, 5.9vw, 5rem); line-height: 1;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--track-inset);
   scrollbar-width: none;
@@ -144,13 +147,13 @@ h2 { margin-top: .45rem; font-size: clamp(2.65rem, 5.9vw, 5rem); line-height: 1;
 .delivery { background: #ffeab0; }
 .delivery .section { padding-block: clamp(3rem, 6vw, 5rem); }
 .delivery-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-.delivery-links a { display: flex; align-items: center; gap: clamp(.7rem, 1.6vw, 1.1rem); padding: clamp(.85rem, 2.2vw, 1.45rem); border: 1px solid currentColor; border-radius: 1.3rem; transition: transform .2s, box-shadow .2s; }
+.delivery-links a { display: grid; align-content: start; justify-items: start; gap: .75rem; min-width: 0; padding: clamp(.9rem, 2vw, 1.35rem); border: 1px solid currentColor; border-radius: 1.3rem; transition: transform .2s, box-shadow .2s; }
 .delivery-links a:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #351d141c; }
 .delivery-links a:hover strong { text-decoration: underline; text-underline-offset: .15em; }
-.delivery-icon { flex: none; width: clamp(2.5rem, 4.2vw, 3.25rem); height: clamp(2.5rem, 4.2vw, 3.25rem); border-radius: .8rem; }
-.delivery-label { display: grid; gap: .15rem; min-width: 0; }
-.delivery-label > span { font-size: .9rem; font-weight: 850; }
-.delivery-links strong { font: 610 clamp(1.25rem, 2.6vw, 2.15rem)/1 var(--display); }
+.delivery-icon { flex: none; width: clamp(2.4rem, 3.6vw, 2.9rem); height: clamp(2.4rem, 3.6vw, 2.9rem); border-radius: .75rem; }
+.delivery-label { display: grid; gap: .15rem; min-width: 0; max-width: 100%; }
+.delivery-label > span { font-size: .88rem; font-weight: 850; }
+.delivery-links strong { font: 610 clamp(1.15rem, 2vw, 1.75rem)/1.05 var(--display); }
 .delivery-panda { color: #931044; background: #ffe7ef; }
 .delivery-grab { color: #006c43; background: #e0f4e5; }
 
@@ -283,10 +286,12 @@ body:has(.cookie-notice) .back-to-top { bottom: calc(4.6rem + env(safe-area-inse
 
 @media (max-width: 620px) {
   .hero .button { padding-inline: .9rem; font-size: .94rem; }
-  .carousel-button { display: none; }
+  .carousel-controls { display: flex; justify-content: center; gap: .75rem; margin-top: .85rem; }
+  .carousel-button { position: static; width: 2.75rem; height: 2.75rem; transform: none; }
+  .carousel-button:hover:not(:disabled) { transform: translateY(-2px); }
   .dessert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dessert-card figcaption { padding: .65rem .75rem .8rem; font-size: 1.12rem; }
-  .flavor-track { grid-auto-columns: min(74vw, 19rem); }
+  .flavor-track { grid-auto-columns: min(66vw, 17rem); scroll-snap-type: x proximity; }
   .story-grid { grid-template-columns: 1fr; gap: 0; }
   .cookie-notice { flex-direction: column; align-items: start; }
   body:has(.cookie-notice) { padding-bottom: 7.5rem; }
@@ -299,7 +304,6 @@ body:has(.cookie-notice) .back-to-top { bottom: calc(4.6rem + env(safe-area-inse
   .brand { gap: .35rem; }
   .brand-wordmark strong { font-size: 1.6rem; }
   .brand-wordmark > span { font-size: .54rem; }
-  .delivery-links a { flex-direction: column; align-items: flex-start; gap: .55rem; }
   .footer-brand, .footer-updates { grid-column: 1 / -1; }
   .footer-brand p { max-width: 31ch; }
   .footer-banner-copy h2 { font-size: 1.8rem; }
@@ -313,4 +317,7 @@ body:has(.cookie-notice) .back-to-top { bottom: calc(4.6rem + env(safe-area-inse
   .button, .carousel-button, .delivery-links a { transition: none; }
   .button:hover, .delivery-links a:hover { transform: none; }
   .carousel-button:hover:not(:disabled) { transform: translateY(-50%); }
+}
+@media (max-width: 620px) and (prefers-reduced-motion: reduce) {
+  .carousel-button:hover:not(:disabled) { transform: none; }
 }

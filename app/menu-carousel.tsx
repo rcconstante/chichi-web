@@ -69,16 +69,6 @@ export default function MenuCarousel({ children }: { children: ReactNode }) {
 
   return (
     <div className="menu-carousel">
-      <button
-        type="button"
-        className="carousel-button carousel-prev"
-        aria-label="Previous flavor"
-        aria-controls="menu-flavors"
-        disabled={!canScroll.prev}
-        onClick={() => step(-1)}
-      >
-        <ChevronLeft aria-hidden="true" size={22} />
-      </button>
       <ul
         ref={trackRef}
         className="flavor-track"
@@ -95,16 +85,28 @@ export default function MenuCarousel({ children }: { children: ReactNode }) {
       >
         {children}
       </ul>
-      <button
-        type="button"
-        className="carousel-button carousel-next"
-        aria-label="Next flavor"
-        aria-controls="menu-flavors"
-        disabled={!canScroll.next}
-        onClick={() => step(1)}
-      >
-        <ChevronRight aria-hidden="true" size={22} />
-      </button>
+      <div className="carousel-controls">
+        <button
+          type="button"
+          className="carousel-button carousel-prev"
+          aria-label="Previous flavor"
+          aria-controls="menu-flavors"
+          disabled={!canScroll.prev}
+          onClick={() => step(-1)}
+        >
+          <ChevronLeft aria-hidden="true" size={22} />
+        </button>
+        <button
+          type="button"
+          className="carousel-button carousel-next"
+          aria-label="Next flavor"
+          aria-controls="menu-flavors"
+          disabled={!canScroll.next}
+          onClick={() => step(1)}
+        >
+          <ChevronRight aria-hidden="true" size={22} />
+        </button>
+      </div>
     </div>
   );
 }
