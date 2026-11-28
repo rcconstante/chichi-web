@@ -12,7 +12,7 @@ import { SiteFooter, SiteHeader } from "./site-chrome";
 export const metadata: Metadata = {
   title: "Chichi Frozen Yogurt | Dasmariñas, Cavite",
   description: "Visit Chichi in Dasmariñas for frozen yogurt, matcha, coffee, and sweet treats.",
-  icons: { icon: { url: "/images/favicon.png", sizes: "64x64", type: "image/png" } },
+  icons: { icon: { url: "/images/favicon.webp", sizes: "64x64", type: "image/webp" } },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

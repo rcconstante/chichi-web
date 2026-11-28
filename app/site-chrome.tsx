@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Send } from "lucide-react";
+import MobileNavigation from "./mobile-navigation";
 import { PolicyButton } from "./preferences";
 import { facebook, instagram } from "./shop-links";
 
@@ -44,6 +45,14 @@ function SocialLinks() {
   );
 }
 
+function MainNavigation({ className }: { className?: string }) {
+  return (
+    <nav className={className} aria-label="Main navigation">
+      {nav.map(({ label, href }) => href.includes("#") ? <a href={href} key={href}>{label}</a> : <Link href={href} key={href}>{label}</Link>)}
+    </nav>
+  );
+}
+
 export function SiteHeader() {
   return (
     <>
@@ -51,12 +60,14 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="frame header-inner">
           <Brand />
-          <nav aria-label="Main navigation">
-            {nav.map(({ label, href }) => href.includes("#") ? <a href={href} key={href}>{label}</a> : <Link href={href} key={href}>{label}</Link>)}
-          </nav>
+          <MainNavigation className="desktop-nav" />
           <div className="header-actions">
             <SocialLinks />
             <a className="button button-yellow header-action" href="/#location"><MapPin aria-hidden="true" size={17} /> Find us</a>
+            <MobileNavigation>
+              <MainNavigation />
+              <SocialLinks />
+            </MobileNavigation>
           </div>
         </div>
       </header>

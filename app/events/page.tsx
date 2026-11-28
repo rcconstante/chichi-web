@@ -18,7 +18,8 @@ export default function EventsPage() {
             <p>Planning a wedding, birthday, or get-together? Tell our team your date, venue, and guest count to ask what’s available.</p>
             <a className="button button-yellow" href={eventsFacebook}>Ask about your event</a>
           </div>
-          <Image className="inner-hero-art event-art" src="/images/events-illustration.webp" width={480} height={480} alt="" priority />
+          <Image className="inner-hero-art event-art" src="/images/events-illustration.webp" width={480} height={480}
+            sizes="(max-width: 750px) min(65vw, 15rem), (max-width: 1260px) 33vw, 384px" alt="" preload />
         </div>
       </header>
       <section className="section frame article-section" aria-labelledby="event-list-title">

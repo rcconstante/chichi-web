@@ -4,10 +4,10 @@ import MenuCarousel from "./menu-carousel";
 import { StoreMap } from "./preferences";
 import { foodpanda, grabFood, storeAddress } from "./shop-links";
 import hero from "../public/images/hero-risers.webp";
-import miniCakes from "../public/images/mini-cakes.png";
-import pieSlices from "../public/images/pie-slices.png";
-import creamCakes from "../public/images/cream-cakes.png";
-import storefront from "../public/images/storefront.png";
+import miniCakes from "../public/images/mini-cakes.webp";
+import pieSlices from "../public/images/pie-slices.webp";
+import creamCakes from "../public/images/cream-cakes.webp";
+import storefront from "../public/images/storefront.webp";
 import chocolateSwirl from "../public/images/chocolate-swirl.webp";
 import ubeCakes from "../public/images/ube-cakes.webp";
 import basqueCheesecake from "../public/images/basque-cheesecake.webp";
@@ -45,7 +45,7 @@ function DessertGallery({ items }: { items: typeof desserts }) {
       {items.map(({ name, photo, alt, color }) => (
         <figure className="dessert-card" key={name}>
           <div className={`dessert-image ${color}`}>
-            <Image src={photo} alt={alt} sizes="(max-width: 620px) 92vw, (max-width: 1260px) 31vw, 380px" />
+            <Image src={photo} alt={alt} sizes="(max-width: 620px) calc(50vw - 1.45rem), (max-width: 1260px) 30vw, 380px" />
           </div>
           <figcaption>{name}</figcaption>
         </figure>
@@ -69,7 +69,7 @@ export default function Home() {
           </div>
           <Image className="hero-visual" src={hero}
             alt="Six Chichi yogurt cups on round limestone stands"
-            sizes="(max-width: 750px) 100vw, (max-width: 1450px) 65vw, 930px" preload />
+            sizes="(max-width: 750px) min(42rem, calc(100vw - 1rem)), (max-width: 1488px) 60vw, 866px" preload />
         </div>
       </section>
 
@@ -149,7 +149,7 @@ export default function Home() {
             className="storefront"
             src={storefront}
             alt="The yellow Chichi Frozen Yogurt storefront in Dasmariñas"
-            sizes="(max-width: 700px) 92vw, (max-width: 1260px) 50vw, 650px"
+            sizes="(max-width: 750px) calc(100vw - 2rem), (max-width: 1260px) 48vw, 610px"
           />
           <StoreMap src={mapEmbed} />
         </div>

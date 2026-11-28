@@ -21,7 +21,8 @@ export default function NewsPage() {
               <a className="button button-store" href={instagram}>Follow on Instagram</a>
             </div>
           </div>
-          <Image className="inner-hero-art news-art" src="/images/footer-mascot.webp" width={270} height={300} alt="" priority />
+          <Image className="inner-hero-art news-art" src="/images/footer-mascot.webp" width={270} height={300}
+            sizes="(max-width: 750px) 128px, (max-width: 1200px) 20vw, 240px" alt="" />
         </div>
       </header>
       <section className="section frame article-section" aria-labelledby="updates-title">
