@@ -1,18 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Camera, Send } from "lucide-react";
-import { CookieSettingsButton } from "./preferences";
-
-export const facebook = "https://www.facebook.com/61577956747815";
-export const instagram = "https://www.instagram.com/chichi_frozenyogurt/";
+import { MapPin, Send } from "lucide-react";
+import { PolicyButton } from "./preferences";
+import { facebook, instagram } from "./shop-links";
 
 const nav = [
   { label: "Home", href: "/#home" },
   { label: "Menu", href: "/#menu" },
   { label: "About", href: "/#about" },
   { label: "Location", href: "/#location" },
-  { label: "Events", href: "/#events" },
-  { label: "News", href: "/#news" },
+  { label: "Events", href: "/events" },
+  { label: "News", href: "/news" },
 ];
 
 function Brand() {
@@ -31,11 +29,17 @@ function SocialLinks() {
   return (
     <div className="social-links">
       <a href={facebook} aria-label="Chichi on Facebook">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.6V4A22 22 0 0 0 14.8 4C12.4 4 11 5.4 11 8v2H8.5v3H11v8Z" />
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M24 12.07a12 12 0 1 0-13.875 11.86v-8.39H7.078v-3.47h3.047V9.426c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.685.235 2.685.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.39A12.004 12.004 0 0 0 24 12.07Z" />
         </svg>
       </a>
-      <a href={instagram} aria-label="Chichi on Instagram"><Camera aria-hidden="true" size={19} /></a>
+      <a href={instagram} aria-label="Chichi on Instagram">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+          <rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.4" />
+          <circle cx="12" cy="12" r="4.45" />
+          <circle cx="17.8" cy="6.3" r="1.25" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
     </div>
   );
 }
@@ -48,11 +52,11 @@ export function SiteHeader() {
         <div className="frame header-inner">
           <Brand />
           <nav aria-label="Main navigation">
-            {nav.map(({ label, href }) => <a href={href} key={href}>{label}</a>)}
+            {nav.map(({ label, href }) => href.includes("#") ? <a href={href} key={href}>{label}</a> : <Link href={href} key={href}>{label}</Link>)}
           </nav>
           <div className="header-actions">
             <SocialLinks />
-            <a className="button button-yellow header-action" href="/#location">Find us</a>
+            <a className="button button-yellow header-action" href="/#location"><MapPin aria-hidden="true" size={17} /> Find us</a>
           </div>
         </div>
       </header>
@@ -74,7 +78,7 @@ export function SiteFooter() {
             <h2>Craving something refreshing?</h2>
             <p>Stop by Chichi and find your next favorite swirl.</p>
           </div>
-          <a className="button button-store" href="/#location">Find Our Store</a>
+          <a className="button button-store" href="/#location"><MapPin aria-hidden="true" size={19} /> Find Our Store</a>
         </div>
       </div>
       <div className="frame footer-content">
@@ -106,9 +110,9 @@ export function SiteFooter() {
       <div className="frame footer-bottom">
         <small>© {new Date().getFullYear()} Chichi Frozen Yogurt. All rights reserved.</small>
         <nav aria-label="Legal">
-          <Link href="/terms">Terms &amp; Conditions</Link>
-          <Link href="/privacy">Privacy</Link>
-          <CookieSettingsButton />
+          <PolicyButton panel="terms">Terms &amp; Conditions</PolicyButton>
+          <PolicyButton panel="privacy">Privacy</PolicyButton>
+          <PolicyButton panel="cookies">Cookie settings</PolicyButton>
         </nav>
       </div>
     </footer>

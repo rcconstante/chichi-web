@@ -24,9 +24,10 @@ npm start
 
 ## Pages and features
 
-- The homepage includes Home, Menu, About, Location, Events, and News. The menu carousel supports touch, keyboard, and arrow buttons.
+- The homepage includes the menu, dessert gallery, Foodpanda and GrabFood ordering links, and the store location. Browse flavors by dragging, swiping, or using the keyboard.
+- [Events](app/events/page.tsx) and [News](app/news/page.tsx) have their own routes. The event page lists sourced appearances and directs event inquiries to Chichi’s events team.
 - Visitors can open directions immediately. The embedded Google Map loads after they allow it. Cookie settings in the footer lets them change that choice.
-- [Terms & Conditions](app/terms/page.tsx) and the [Privacy Notice](app/privacy/page.tsx) have dedicated, shareable URLs at `/terms` and `/privacy`.
+- The footer opens [Terms & Conditions, Privacy, and Cookie settings](app/preferences.tsx) in short, keyboard-accessible dialogs.
 - The site uses the Next.js App Router, TypeScript, Lenis, and locally hosted Fredoka and Nunito. Scrolling respects the browser’s reduced-motion preference.
 
 ## Newsletter
@@ -35,4 +36,4 @@ By default, the footer links to Chichi’s Instagram. To enable email signup, se
 
 ## Update content
 
-Edit the homepage and menu in [app/page.tsx](app/page.tsx), navigation and footer links in [app/site-chrome.tsx](app/site-chrome.tsx), and colors and typography in [app/globals.css](app/globals.css). Place website images in [public/images](public/images). Replace [docs/hero.png](docs/hero.png) with a fresh homepage capture when the hero changes.
+Edit the homepage and menu in [app/page.tsx](app/page.tsx), navigation and footer in [app/site-chrome.tsx](app/site-chrome.tsx), third-party URLs in [app/shop-links.ts](app/shop-links.ts), and colors and typography in [app/globals.css](app/globals.css). Place website images in [public/images](public/images). Replace [docs/hero.png](docs/hero.png) with a fresh homepage capture when the hero changes.

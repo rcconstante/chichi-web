@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { MapPin, Utensils } from "lucide-react";
 import MenuCarousel from "./menu-carousel";
 import { StoreMap } from "./preferences";
-import { facebook, instagram } from "./site-chrome";
+import { foodpanda, grabFood, storeAddress } from "./shop-links";
 import hero from "../public/images/hero-risers.webp";
 import miniCakes from "../public/images/mini-cakes.png";
 import pieSlices from "../public/images/pie-slices.png";
@@ -14,8 +15,7 @@ import smoresBar from "../public/images/smores-cookie.webp";
 import brookie from "../public/images/brookie.webp";
 import cookiesCreamBar from "../public/images/cookies-cream-bar.webp";
 
-const address = "#76 I. Mangubat St. corner Malihan St. Zone IV, Dasmariñas, Philippines, 4114";
-const mapQuery = encodeURIComponent("Chichi Frozen Yogurt, " + address);
+const mapQuery = encodeURIComponent("Chichi Frozen Yogurt, " + storeAddress);
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
 const mapEmbed = `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`;
 const favorites = [
@@ -34,13 +34,25 @@ const desserts = [
   { name: "Chocolate Cookie Swirl", photo: chocolateSwirl, alt: "A bowl of chocolate-drizzled frozen yogurt with cookie pieces", color: "biscoff" },
   { name: "Ube Cakes", photo: ubeCakes, alt: "Purple mini cakes with caramel-colored ribbons and ube crumbs", color: "blueberry" },
   { name: "Basque Cheesecake", photo: basqueCheesecake, alt: "A slice of Basque cheesecake lifted from the whole cake", color: "vanilla" },
+  { name: "S’mores Cookie Bar", photo: smoresBar, alt: "A chocolate chip cookie bar with toasted marshmallows", color: "biscoff" },
+  { name: "Brookie", photo: brookie, alt: "A tray of chocolate brownie and chocolate chip cookie dough", color: "biscoff" },
+  { name: "Cookies & Cream Bar", photo: cookiesCreamBar, alt: "A baked cookie bar topped with chocolate sandwich cookies", color: "biscoff" },
 ];
 
-const counterHighlights = [
-  { name: "S’mores Cookie Bar", photo: smoresBar, alt: "A chocolate chip cookie bar with toasted marshmallows" },
-  { name: "Brookie", photo: brookie, alt: "A tray of chocolate brownie and chocolate chip cookie dough" },
-  { name: "Cookies & Cream Bar", photo: cookiesCreamBar, alt: "A baked cookie bar topped with chocolate sandwich cookies" },
-];
+function DessertGallery({ items }: { items: typeof desserts }) {
+  return (
+    <div className="dessert-grid">
+      {items.map(({ name, photo, alt, color }) => (
+        <figure className="dessert-card" key={name}>
+          <div className={`dessert-image ${color}`}>
+            <Image src={photo} alt={alt} sizes="(max-width: 620px) 92vw, (max-width: 1260px) 31vw, 380px" />
+          </div>
+          <figcaption>{name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -51,13 +63,13 @@ export default function Home() {
             <h1 id="hero-title">Chichi<span>Frozen Yogurt</span></h1>
             <p className="hero-description">Your neighborhood spot for creamy frozen yogurt, coffee, matcha, and refreshing yogurt drinks.</p>
             <div className="actions">
-              <a className="button button-yellow" href="#menu">Explore Menu</a>
-              <a className="button button-store" href="#location">Find Our Store</a>
+              <a className="button button-yellow" href="#menu"><Utensils aria-hidden="true" size={18} /> Explore Menu</a>
+              <a className="button button-store" href="#location"><MapPin aria-hidden="true" size={19} /> Find Our Store</a>
             </div>
           </div>
           <Image className="hero-visual" src={hero}
             alt="Six Chichi yogurt cups on round limestone stands"
-            sizes="(max-width: 750px) 100vw, (max-width: 1260px) 63vw, 800px" preload />
+            sizes="(max-width: 750px) 100vw, (max-width: 1450px) 65vw, 930px" preload />
         </div>
       </section>
 
@@ -65,13 +77,13 @@ export default function Home() {
         <div className="frame section-intro menu-heading">
           <p className="eyebrow">The Chichi menu</p>
           <h2 id="menu-title">Find your favorite swirl.</h2>
-          <p>From tangy classics to berry-topped swirls and iced yogurt drinks.</p>
+          <p>Drag or swipe to browse the frozen yogurt menu.</p>
         </div>
         <MenuCarousel>
           {favorites.map(({ name, note, color, photo }) => (
             <li className="flavor" key={name}>
               <div className={`flavor-image ${color}`}>
-                <Image src={`/images/flavors/${photo}.webp`} alt="" fill sizes="(max-width: 500px) 74vw, (max-width: 900px) 36vw, 19.5rem" />
+                <Image src={`/images/flavors/${photo}.webp`} alt="" fill draggable={false} sizes="(max-width: 500px) 74vw, (max-width: 900px) 36vw, 19.5rem" />
               </div>
               <div className="flavor-caption">
                 <h3>{name}</h3>
@@ -88,15 +100,24 @@ export default function Home() {
             <p className="eyebrow">The dessert counter</p>
             <h2 id="desserts-title">Save room for dessert.</h2>
           </div>
-          <div className="dessert-grid">
-            {desserts.map(({ name, photo, alt, color }) => (
-              <figure className="dessert-card" key={name}>
-                <div className={`dessert-image ${color}`}>
-                  <Image src={photo} alt={alt} sizes="(max-width: 620px) 92vw, (max-width: 1260px) 31vw, 380px" />
-                </div>
-                <figcaption>{name}</figcaption>
-              </figure>
-            ))}
+          <DessertGallery items={desserts.slice(0, 3)} />
+          <details className="more-desserts">
+            <summary>See more desserts</summary>
+            <DessertGallery items={desserts.slice(3)} />
+          </details>
+        </div>
+      </section>
+
+      <section className="delivery" id="delivery" aria-labelledby="delivery-title">
+        <div className="section frame about">
+          <div className="section-copy">
+            <p className="eyebrow">Chichi delivery</p>
+            <h2 id="delivery-title">Get Chichi delivered.</h2>
+            <p>Choose a delivery partner to see the current menu and check availability for your address.</p>
+          </div>
+          <div className="delivery-links">
+            <a className="delivery-panda" href={foodpanda}><span>Order on</span><strong>foodpanda</strong></a>
+            <a className="delivery-grab" href={grabFood}><span>Order on</span><strong>GrabFood</strong></a>
           </div>
         </div>
       </section>
@@ -119,7 +140,7 @@ export default function Home() {
             <h2 id="visit-title">See you in Dasmariñas!</h2>
           </div>
           <div className="visit-details">
-            <address>{address}</address>
+            <address>{storeAddress}</address>
             <a className="button button-dark" href={directions}>Get directions</a>
           </div>
         </div>
@@ -131,36 +152,6 @@ export default function Home() {
             sizes="(max-width: 700px) 92vw, (max-width: 1260px) 50vw, 650px"
           />
           <StoreMap src={mapEmbed} />
-        </div>
-      </section>
-      <section className="events" id="events" aria-labelledby="events-title">
-        <div className="section frame about">
-          <div>
-            <p className="eyebrow">Chichi for events</p>
-            <h2 id="events-title">Bring Chichi to your celebration.</h2>
-          </div>
-          <div className="section-copy">
-            <p>Planning a wedding, birthday, or get-together? Ask our events team what’s available for your date.</p>
-            <a href={facebook}>Ask Chichi about events on Facebook</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section frame news" id="news" aria-labelledby="news-title">
-        <div className="section-intro section-copy">
-          <p className="eyebrow">Chichi news</p>
-          <h2 id="news-title">From the Chichi counter.</h2>
-          <p>A look at what we bake. <a href={instagram}>Follow Chichi on Instagram</a> for the latest flavors, promos, and shop updates.</p>
-        </div>
-        <div className="dessert-grid">
-          {counterHighlights.map(({ name, photo, alt }) => (
-            <figure className="dessert-card" key={name}>
-              <div className="dessert-image biscoff">
-                <Image src={photo} alt={alt} sizes="(max-width: 620px) 92vw, (max-width: 1260px) 31vw, 380px" />
-              </div>
-              <figcaption>{name}</figcaption>
-            </figure>
-          ))}
         </div>
       </section>
     </main>
