@@ -39,6 +39,49 @@ const desserts = [
   { name: "Cookies & Cream Bar", photo: cookiesCreamBar, alt: "A baked cookie bar topped with chocolate sandwich cookies", color: "biscoff" },
 ];
 
+function FoodpandaIcon() {
+  return (
+    <svg className="delivery-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="13" fill="#d70f64" />
+      <circle cx="14.5" cy="15.5" r="5" fill="#ffffff" />
+      <circle cx="33.5" cy="15.5" r="5" fill="#ffffff" />
+      <circle cx="14.5" cy="15.5" r="2.6" fill="#d70f64" />
+      <circle cx="33.5" cy="15.5" r="2.6" fill="#d70f64" />
+      <ellipse cx="24" cy="26.5" rx="14.5" ry="12.5" fill="#ffffff" />
+      <ellipse cx="17.8" cy="25.5" rx="3.7" ry="4.4" transform="rotate(-16 17.8 25.5)" fill="#d70f64" />
+      <ellipse cx="30.2" cy="25.5" rx="3.7" ry="4.4" transform="rotate(16 30.2 25.5)" fill="#d70f64" />
+      <circle cx="18.3" cy="24.6" r="1.25" fill="#ffffff" />
+      <circle cx="29.7" cy="24.6" r="1.25" fill="#ffffff" />
+      <ellipse cx="24" cy="30.2" rx="2.3" ry="1.55" fill="#d70f64" />
+      <path d="M21.4 33.1c.9 1.15 1.8 1.5 2.6 1.5s1.7-.35 2.6-1.5" fill="none" stroke="#d70f64" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function GrabFoodIcon() {
+  return (
+    <svg className="delivery-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <rect width="48" height="48" rx="13" fill="#00b14f" />
+      <path
+        d="M32.4 16.4A11.4 11.4 0 1 0 35.2 25H24.6"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M32.4 16.4A11.4 11.4 0 1 0 35.2 25H24.6"
+        fill="none"
+        stroke="#00b14f"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function DessertGallery({ items }: { items: typeof desserts }) {
   return (
     <div className="dessert-grid">
@@ -77,7 +120,7 @@ export default function Home() {
         <div className="frame section-intro menu-heading">
           <p className="eyebrow">The Chichi menu</p>
           <h2 id="menu-title">Find your favorite swirl.</h2>
-          <p>Drag or swipe to browse the frozen yogurt menu.</p>
+          <p>Drag, swipe, or use the arrows to browse the frozen yogurt menu.</p>
         </div>
         <MenuCarousel>
           {favorites.map(({ name, note, color, photo }) => (
@@ -116,8 +159,14 @@ export default function Home() {
             <p>Choose a delivery partner to see the current menu and check availability for your address.</p>
           </div>
           <div className="delivery-links">
-            <a className="delivery-panda" href={foodpanda}><span>Order on</span><strong>foodpanda</strong></a>
-            <a className="delivery-grab" href={grabFood}><span>Order on</span><strong>GrabFood</strong></a>
+            <a className="delivery-panda" href={foodpanda}>
+              <FoodpandaIcon />
+              <span className="delivery-label"><span>Order on</span><strong>foodpanda</strong></span>
+            </a>
+            <a className="delivery-grab" href={grabFood}>
+              <GrabFoodIcon />
+              <span className="delivery-label"><span>Order on</span><strong>GrabFood</strong></span>
+            </a>
           </div>
         </div>
       </section>

@@ -1,9 +1,48 @@
 "use client";
 
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 export default function MenuCarousel({ children }: { children: ReactNode }) {
+  const trackRef = useRef<HTMLUListElement>(null);
   const drag = useRef<{ pointerId: number; x: number; left: number } | null>(null);
+  const [canScroll, setCanScroll] = useState({ prev: false, next: true });
+
+  const updateScrollButtons = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const prev = track.scrollLeft > 4;
+    const next = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
+    setCanScroll((current) => (current.prev === prev && current.next === next ? current : { prev, next }));
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    updateScrollButtons();
+    track.addEventListener("scroll", updateScrollButtons, { passive: true });
+    window.addEventListener("resize", updateScrollButtons);
+
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateScrollButtons) : null;
+    observer?.observe(track);
+
+    return () => {
+      track.removeEventListener("scroll", updateScrollButtons);
+      window.removeEventListener("resize", updateScrollButtons);
+      observer?.disconnect();
+    };
+  }, [updateScrollButtons]);
+
+  function step(direction: -1 | 1) {
+    const track = trackRef.current;
+    if (!track) return;
+    const firstCard = track.firstElementChild as HTMLElement | null;
+    const gap = parseFloat(getComputedStyle(track).columnGap || "0") || 0;
+    const distance = firstCard ? firstCard.getBoundingClientRect().width + gap : track.clientWidth * 0.75;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({ left: direction * distance, behavior: reducedMotion ? "auto" : "smooth" });
+  }
 
   function startDrag(event: PointerEvent<HTMLUListElement>) {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
@@ -30,11 +69,42 @@ export default function MenuCarousel({ children }: { children: ReactNode }) {
 
   return (
     <div className="menu-carousel">
-      <ul className="flavor-track" id="menu-flavors" role="list" aria-label="Yogurt flavors" tabIndex={0} data-lenis-prevent-horizontal=""
-        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag}
-        onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+      <button
+        type="button"
+        className="carousel-button carousel-prev"
+        aria-label="Previous flavor"
+        aria-controls="menu-flavors"
+        disabled={!canScroll.prev}
+        onClick={() => step(-1)}
+      >
+        <ChevronLeft aria-hidden="true" size={22} />
+      </button>
+      <ul
+        ref={trackRef}
+        className="flavor-track"
+        id="menu-flavors"
+        role="list"
+        aria-label="Yogurt flavors"
+        tabIndex={0}
+        data-lenis-prevent-horizontal=""
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
+      >
         {children}
       </ul>
+      <button
+        type="button"
+        className="carousel-button carousel-next"
+        aria-label="Next flavor"
+        aria-controls="menu-flavors"
+        disabled={!canScroll.next}
+        onClick={() => step(1)}
+      >
+        <ChevronRight aria-hidden="true" size={22} />
+      </button>
     </div>
   );
 }
